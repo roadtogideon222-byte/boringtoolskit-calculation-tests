@@ -1,0 +1,20 @@
+{
+  "name": "boringtoolskit-calculation-tests",
+  "version": "1.0.0",
+  "description": "Public, machine-verifiable calculation reference cases for BoringToolsKit tools. Clone, run, and verify the math yourself.",
+  "license": "MIT",
+  "main": "run-tests.js",
+  "scripts": {
+    "test": "node run-tests.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "calculator",
+    "verification",
+    "testing",
+    "reference-cases",
+    "boringtoolskit"
+  ]
+}

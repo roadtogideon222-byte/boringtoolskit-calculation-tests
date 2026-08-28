@@ -1,0 +1,2 @@
+function calculate(i){const a=Number(i.averageOrderValue),f=Number(i.purchasesPerYear),m=Number(i.grossMarginPct)/100,c=Number(i.annualChurnPct)/100,r=Number(i.targetLtvCacRatio);if(![a,f,m,c,r].every(Number.isFinite)||a<=0||f<=0||m<=0||m>1||c<=0||c>1||r<1)return{error:'Order value, frequency, margin, annual churn, and target ratio must be valid; churn must be greater than 0%.'};const annual=a*f*m,life=1/c,ltv=annual*life;return{annualGrossContribution:annual,customerLifetimeYears:life,lifetimeValue:ltv,maxPlanningCac:ltv/r}}
+module.exports = { calculate };

@@ -1,0 +1,2 @@
+function calculate(i){const d=Number(i.averageDailySales),l=Number(i.leadTimeDays),s=Number(i.safetyStockUnits),c=Number(i.currentStockUnits);if(![d,l,s,c].every(Number.isFinite)||d<=0||l<0||s<0||c<0)return{error:'Average daily sales must be greater than zero; lead time, safety stock, and current stock cannot be negative.'};const demand=d*l,point=demand+s;return{leadTimeDemand:demand,reorderPoint:point,daysOfStock:c/d,orderNow:c<=point,unitsAboveReorder:c-point}}
+module.exports = { calculate };

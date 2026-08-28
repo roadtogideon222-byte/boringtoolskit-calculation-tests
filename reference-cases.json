@@ -1,0 +1,884 @@
+{
+  "version": 1,
+  "generated_for": "claude-verdict-deep-remediation-2026-07-18",
+  "cases": [
+    {
+      "id": "percentage-of-basic",
+      "slug": "percentage-calc",
+      "model": "X percent of Y = (X / 100) \u00d7 Y",
+      "inputs": {
+        "mode": "of",
+        "val1": 15,
+        "val2": 200
+      },
+      "expected": {
+        "result": 30
+      },
+      "tolerance": "\u00b10.000001",
+      "source_url": "https://boringtoolskit.com/methodology/"
+    },
+    {
+      "id": "percentage-change-positive",
+      "slug": "percentage-calc",
+      "model": "Percent change = ((new - old) / old) \u00d7 100",
+      "inputs": {
+        "mode": "change",
+        "val1": 100,
+        "val2": 125
+      },
+      "expected": {
+        "percent_change": 25
+      },
+      "tolerance": "\u00b10.000001 percentage points",
+      "source_url": "https://boringtoolskit.com/methodology/"
+    },
+    {
+      "id": "debt-payoff-with-extra",
+      "slug": "debt-payoff",
+      "model": "Single balance, monthly interest, fixed payment plus extra",
+      "inputs": {
+        "balance": 1000,
+        "apr": 12,
+        "payment": 100,
+        "extra": 50
+      },
+      "expected": {
+        "payoff_months": 7,
+        "base_payoff_months": 11,
+        "interest_saved_positive": true
+      },
+      "tolerance": "Exact months; currency \u00b1$0.01",
+      "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_ymyg-toolkit_reducing-debt-worksheet.pdf"
+    },
+    {
+      "id": "debt-payoff-zero-interest",
+      "slug": "debt-payoff",
+      "model": "Single balance at zero APR with fixed payment",
+      "inputs": {
+        "balance": 1200,
+        "apr": 0,
+        "payment": 100,
+        "extra": 0
+      },
+      "expected": {
+        "payoff_months": 12,
+        "total_interest": 0
+      },
+      "tolerance": "Exact months; currency \u00b1$0.01",
+      "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_ymyg-toolkit_reducing-debt-worksheet.pdf"
+    },
+    {
+      "id": "adult-bmi-170-69",
+      "slug": "bmi-calc",
+      "model": "BMI = kilograms / meters\u00b2",
+      "inputs": {
+        "weight": 170,
+        "heightFt": 5,
+        "heightIn": 9
+      },
+      "expected": {
+        "bmi": 25.1,
+        "category": "Overweight"
+      },
+      "tolerance": "\u00b10.1 BMI unit",
+      "source_url": "https://www.cdc.gov/bmi/adult-calculator/index.html"
+    },
+    {
+      "id": "adult-bmi-120-64",
+      "slug": "bmi-calc",
+      "model": "BMI = kilograms / meters\u00b2",
+      "inputs": {
+        "weight": 120,
+        "heightFt": 5,
+        "heightIn": 4
+      },
+      "expected": {
+        "bmi": 20.6,
+        "category": "Normal"
+      },
+      "tolerance": "\u00b10.1 BMI unit",
+      "source_url": "https://www.cdc.gov/bmi/adult-calculator/index.html"
+    },
+    {
+      "id": "electricity-cost-one-kilowatt",
+      "slug": "electricity-cost-calculator",
+      "model": "kWh = watts / 1000 \u00d7 hours \u00d7 days; cost = kWh \u00d7 tariff",
+      "inputs": {
+        "watts": 1000,
+        "hours": 2,
+        "days": 30,
+        "rate": 0.15
+      },
+      "expected": {
+        "monthly_kwh": 60,
+        "monthly_cost": 9
+      },
+      "tolerance": "Energy \u00b10.01 kWh; currency \u00b1$0.01",
+      "source_url": "https://www.eia.gov/energyexplained/electricity/use-of-electricity.php"
+    },
+    {
+      "id": "electricity-cost-led-load",
+      "slug": "electricity-cost-calculator",
+      "model": "kWh = watts / 1000 \u00d7 hours \u00d7 days; cost = kWh \u00d7 tariff",
+      "inputs": {
+        "watts": 60,
+        "hours": 5,
+        "days": 30,
+        "rate": 0.25
+      },
+      "expected": {
+        "monthly_kwh": 9,
+        "monthly_cost": 2.25
+      },
+      "tolerance": "Energy \u00b10.01 kWh; currency \u00b1$0.01",
+      "source_url": "https://www.eia.gov/energyexplained/electricity/use-of-electricity.php"
+    },
+    {
+      "id": "tip-split-four-people",
+      "slug": "tip-bill-split-calculator",
+      "model": "Tip on subtotal; equal split",
+      "inputs": {
+        "subtotal": 100,
+        "tax": 8,
+        "tipPct": 20,
+        "people": 4,
+        "tipOnTax": false,
+        "roundMode": "none"
+      },
+      "expected": {
+        "tip": 20,
+        "total": 128,
+        "perPerson": 32
+      },
+      "tolerance": "Currency \u00b1$0.01",
+      "source_url": "https://boringtoolskit.com/methodology/"
+    },
+    {
+      "id": "tip-split-round-up",
+      "slug": "tip-bill-split-calculator",
+      "model": "Equal split rounded upward per person",
+      "inputs": {
+        "subtotal": 50,
+        "tax": 0,
+        "tipPct": 15,
+        "people": 3,
+        "tipOnTax": false,
+        "roundMode": "up-dollar"
+      },
+      "expected": {
+        "unroundedTotal": 57.5,
+        "total": 60,
+        "perPerson": 20
+      },
+      "tolerance": "Currency \u00b1$0.01",
+      "source_url": "https://boringtoolskit.com/methodology/"
+    },
+    {
+      "id": "date-leap-span-inclusive",
+      "slug": "date-calculator-workspace",
+      "model": "UTC date-only signed difference with both boundaries counted",
+      "inputs": {
+        "mode": "difference",
+        "startDate": "2024-02-28",
+        "endDate": "2024-03-01",
+        "inclusive": true,
+        "excludeWeekends": true
+      },
+      "expected": {
+        "totalDays": 3,
+        "weekdayDays": 3
+      },
+      "tolerance": "Exact calendar days",
+      "source_url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date-objects"
+    },
+    {
+      "id": "date-month-end-clamp",
+      "slug": "date-calculator-workspace",
+      "model": "Add one calendar month with month-end preservation",
+      "inputs": {
+        "mode": "add",
+        "baseDate": "2024-01-31",
+        "direction": "add",
+        "years": 0,
+        "months": 1,
+        "weeks": 0,
+        "days": 0,
+        "preserveLastDay": true
+      },
+      "expected": {
+        "resultDate": "2024-02-29",
+        "weekday": "Thursday"
+      },
+      "tolerance": "Exact date",
+      "source_url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date-objects"
+    },
+    {
+      "id": "discount-stacked-coupon-tax",
+      "slug": "discount-percent-off-calculator",
+      "model": "Sequential percentage discounts, then fixed coupon, then tax",
+      "inputs": {
+        "originalPrice": 200,
+        "discount1": 20,
+        "discount2": 10,
+        "coupon": 5,
+        "taxPct": 8
+      },
+      "expected": {
+        "preTaxFinal": 139,
+        "discountAmount": 61,
+        "checkoutTotal": 150.12
+      },
+      "tolerance": "Currency \u00b1$0.01",
+      "source_url": "https://boringtoolskit.com/methodology/"
+    },
+    {
+      "id": "discount-coupon-zero-floor",
+      "slug": "discount-percent-off-calculator",
+      "model": "Fixed coupon after percentage discounts with zero floor",
+      "inputs": {
+        "originalPrice": 25,
+        "discount1": 0,
+        "discount2": 0,
+        "coupon": 40,
+        "taxPct": 10
+      },
+      "expected": {
+        "preTaxFinal": 0,
+        "discountAmount": 25,
+        "checkoutTotal": 0
+      },
+      "tolerance": "Currency \u00b1$0.01",
+      "source_url": "https://boringtoolskit.com/methodology/"
+    },
+    {
+      "id": "fuel-mpg-round-trip",
+      "slug": "fuel-trip-cost-calculator",
+      "model": "Miles divided by MPG; round trip and repeated trips",
+      "inputs": {
+        "unit": "mpg",
+        "distance": 120,
+        "roundTrip": true,
+        "efficiency": 30,
+        "fuelPrice": 3.5,
+        "travelers": 4,
+        "trips": 2
+      },
+      "expected": {
+        "totalDistance": 480,
+        "fuelUsed": 16,
+        "totalCost": 56,
+        "costPerTraveler": 14
+      },
+      "tolerance": "Distance/fuel \u00b10.000001; currency \u00b1$0.01",
+      "source_url": "https://www.fueleconomy.gov/feg/driveHabits.jsp"
+    },
+    {
+      "id": "fuel-metric-one-way",
+      "slug": "fuel-trip-cost-calculator",
+      "model": "Kilometers multiplied by L/100 km divided by 100",
+      "inputs": {
+        "unit": "l100km",
+        "distance": 300,
+        "roundTrip": false,
+        "efficiency": 7.5,
+        "fuelPrice": 1.7,
+        "travelers": 3,
+        "trips": 1
+      },
+      "expected": {
+        "fuelUsed": 22.5,
+        "totalCost": 38.25,
+        "costPerTraveler": 12.75
+      },
+      "tolerance": "Fuel \u00b10.000001 L; currency \u00b1$0.01",
+      "source_url": "https://www.fueleconomy.gov/feg/driveHabits.jsp"
+    },
+    {
+      "id": "commission-flat-rate",
+      "slug": "commission-calculator",
+      "model": "Flat commission rate on all gross sales",
+      "inputs": {
+        "mode": "flat",
+        "sales": 50000,
+        "flatRate": 5
+      },
+      "expected": {
+        "commission": 2500,
+        "effectiveRate": 5
+      },
+      "tolerance": "Currency \u00b1$0.01; rate \u00b10.000001 percentage points",
+      "source_url": "https://www.dol.gov/agencies/whd/fact-sheets/17f-overtime-outside-sales"
+    },
+    {
+      "id": "commission-progressive-tiers",
+      "slug": "commission-calculator",
+      "model": "Progressive commission brackets",
+      "inputs": {
+        "mode": "tiered",
+        "sales": 40000,
+        "tier1Limit": 10000,
+        "tier1Rate": 3,
+        "tier2Limit": 25000,
+        "tier2Rate": 5,
+        "tier3Rate": 7
+      },
+      "expected": {
+        "commission": 2100,
+        "effectiveRate": 5.25
+      },
+      "tolerance": "Currency \u00b1$0.01; rate \u00b10.000001 percentage points",
+      "source_url": "https://www.dol.gov/agencies/whd/fact-sheets/17f-overtime-outside-sales"
+    },
+    {
+      "id": "dti-default-ratios",
+      "slug": "debt-to-income-ratio-calculator",
+      "model": "Front-end and back-end required-debt ratios",
+      "inputs": {
+        "grossMonthlyIncome": 8000,
+        "housingPayment": 1800,
+        "carPayment": 400,
+        "studentLoans": 100,
+        "creditCards": 50,
+        "otherDebt": 50,
+        "targetDti": 36
+      },
+      "expected": {
+        "frontEndDti": 22.5,
+        "backEndDti": 30,
+        "remainingCapacity": 480
+      },
+      "tolerance": "Ratios \u00b10.000001 percentage points; currency \u00b1$0.01",
+      "source_url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"
+    },
+    {
+      "id": "dti-above-threshold",
+      "slug": "debt-to-income-ratio-calculator",
+      "model": "Required debt above selected planning threshold",
+      "inputs": {
+        "grossMonthlyIncome": 5000,
+        "housingPayment": 1800,
+        "carPayment": 500,
+        "studentLoans": 200,
+        "creditCards": 100,
+        "otherDebt": 0,
+        "targetDti": 36
+      },
+      "expected": {
+        "backEndDti": 52,
+        "remainingCapacity": -800,
+        "withinTarget": false
+      },
+      "tolerance": "Ratios \u00b10.000001 percentage points; currency \u00b1$0.01",
+      "source_url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"
+    },
+    {
+      "id": "down-payment-twenty-percent",
+      "slug": "down-payment-calculator",
+      "model": "Percentage down payment plus percentage closing costs",
+      "inputs": {
+        "homePrice": 400000,
+        "mode": "percent",
+        "downPercent": 20,
+        "downAmount": 0,
+        "closingCostPercent": 3,
+        "availableCash": 100000
+      },
+      "expected": {
+        "downPayment": 80000,
+        "loanAmount": 320000,
+        "ltv": 80,
+        "cashToClose": 92000,
+        "cashRemaining": 8000
+      },
+      "tolerance": "Currency \u00b1$0.01; LTV \u00b10.000001 percentage points",
+      "source_url": "https://www.consumerfinance.gov/owning-a-home/explore-rates/"
+    },
+    {
+      "id": "down-payment-fixed-amount",
+      "slug": "down-payment-calculator",
+      "model": "Fixed down payment plus percentage closing costs",
+      "inputs": {
+        "homePrice": 250000,
+        "mode": "amount",
+        "downPercent": 0,
+        "downAmount": 50000,
+        "closingCostPercent": 2,
+        "availableCash": 70000
+      },
+      "expected": {
+        "downPayment": 50000,
+        "loanAmount": 200000,
+        "closingCosts": 5000,
+        "cashToClose": 55000
+      },
+      "tolerance": "Currency \u00b1$0.01",
+      "source_url": "https://www.consumerfinance.gov/owning-a-home/explore-rates/"
+    },
+    {
+      "id": "401k-full-modeled-match",
+      "slug": "401k-employer-match-calculator",
+      "model": "Simple employer percentage match up to salary-percentage limit",
+      "inputs": {
+        "annualSalary": 80000,
+        "employeePercent": 6,
+        "employerMatchPercent": 50,
+        "matchLimitPercent": 6,
+        "payPeriods": 26
+      },
+      "expected": {
+        "employeeAnnual": 4800,
+        "employerAnnual": 2400,
+        "totalAnnual": 7200,
+        "unclaimedMatch": 0
+      },
+      "tolerance": "Currency \u00b1$0.01",
+      "source_url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/a-look-at-401k-plan-fees"
+    },
+    {
+      "id": "401k-partial-modeled-match",
+      "slug": "401k-employer-match-calculator",
+      "model": "Employee contribution below modeled match limit",
+      "inputs": {
+        "annualSalary": 80000,
+        "employeePercent": 3,
+        "employerMatchPercent": 50,
+        "matchLimitPercent": 6,
+        "payPeriods": 26
+      },
+      "expected": {
+        "employeeAnnual": 2400,
+        "employerAnnual": 1200,
+        "maximumEmployerMatch": 2400,
+        "unclaimedMatch": 1200
+      },
+      "tolerance": "Currency \u00b1$0.01",
+      "source_url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/a-look-at-401k-plan-fees"
+    },
+    {
+      "id": "rent-vs-buy-seven-year",
+      "slug": "rent-vs-buy-calculator",
+      "model": "Buyer equity versus renter investment portfolio",
+      "inputs": {
+        "homePrice": 400000,
+        "downPercent": 20,
+        "mortgageRate": 6.5,
+        "mortgageTerm": 30,
+        "years": 7,
+        "buyClosingPercent": 3,
+        "sellCostPercent": 6,
+        "propertyTaxPercent": 1.2,
+        "annualInsurance": 1800,
+        "maintenancePercent": 1,
+        "appreciationPercent": 3,
+        "monthlyRent": 2200,
+        "rentIncreasePercent": 3,
+        "annualRenterInsurance": 240,
+        "investmentReturnPercent": 5
+      },
+      "expected": {
+        "buyerEquity": 173100.59009255463,
+        "renterPortfolio": 187585.86781217443,
+        "wealthAdvantage": -14485.2777196198
+      },
+      "tolerance": "Currency \u00b1$0.01",
+      "source_url": "https://www.consumerfinance.gov/consumer-tools/mortgages/"
+    },
+    {
+      "id": "rent-vs-buy-three-year",
+      "slug": "rent-vs-buy-calculator",
+      "model": "Short-horizon buyer equity versus renter portfolio",
+      "inputs": {
+        "homePrice": 400000,
+        "downPercent": 20,
+        "mortgageRate": 6.5,
+        "mortgageTerm": 30,
+        "years": 3,
+        "buyClosingPercent": 3,
+        "sellCostPercent": 6,
+        "propertyTaxPercent": 1.2,
+        "annualInsurance": 1800,
+        "maintenancePercent": 1,
+        "appreciationPercent": 3,
+        "monthlyRent": 2200,
+        "rentIncreasePercent": 3,
+        "annualRenterInsurance": 240,
+        "investmentReturnPercent": 5
+      },
+      "expected": {
+        "buyerEquity": 102330.17790586711,
+        "renterPortfolio": 132243.2383420157,
+        "wealthAdvantage": -29913.060436148604
+      },
+      "tolerance": "Currency \u00b1$0.01",
+      "source_url": "https://www.consumerfinance.gov/consumer-tools/mortgages/"
+    },
+    {
+      "id": "apr-upfront-fee",
+      "slug": "apr-effective-interest-calculator",
+      "model": "Fee-adjusted fixed-payment loan APR",
+      "inputs": {
+        "amount": 10000,
+        "nominalRate": 8,
+        "termMonths": 36,
+        "fees": 300,
+        "financeFees": false
+      },
+      "expected": {
+        "monthlyPayment": 313.3636546143113,
+        "estimatedApr": 10.081642376496596,
+        "effectiveAnnualRate": 10.560785961866582,
+        "totalFinanceCost": 1581.0915661152067
+      },
+      "tolerance": "Currency \u00b1$0.01; rates \u00b10.000001 percentage points",
+      "source_url": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/"
+    },
+    {
+      "id": "apr-no-fee",
+      "slug": "apr-effective-interest-calculator",
+      "model": "Fixed-payment loan with no fees",
+      "inputs": {
+        "amount": 10000,
+        "nominalRate": 8,
+        "termMonths": 36,
+        "fees": 0,
+        "financeFees": false
+      },
+      "expected": {
+        "estimatedApr": 8.000000000000705,
+        "effectiveAnnualRate": 8.299950680751845,
+        "totalFinanceCost": 1281.0915661152067
+      },
+      "tolerance": "Currency \u00b1$0.01; rates \u00b10.000001 percentage points",
+      "source_url": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/"
+    },
+    {
+      "id": "inflation-three-percent",
+      "slug": "inflation-impact-calculator",
+      "model": "Constant compound inflation scenario",
+      "inputs": {
+        "amount": 1000,
+        "inflationRate": 3,
+        "years": 10
+      },
+      "expected": {
+        "futureCost": 1343.916379344122,
+        "purchasingPower": 744.0939148967249
+      },
+      "tolerance": "Currency \u00b1$0.01",
+      "source_url": "https://www.bls.gov/cpi/overview.htm"
+    },
+    {
+      "id": "inflation-zero-rate",
+      "slug": "inflation-impact-calculator",
+      "model": "Zero-inflation identity",
+      "inputs": {
+        "amount": 500,
+        "inflationRate": 0,
+        "years": 20
+      },
+      "expected": {
+        "futureCost": 500,
+        "purchasingPower": 500
+      },
+      "tolerance": "Exact",
+      "source_url": "https://www.bls.gov/cpi/overview.htm"
+    },
+    {
+      "id": "bmr-male-adult",
+      "slug": "bmr-tdee-calculator",
+      "model": "Mifflin\u2013St Jeor adult equation",
+      "inputs": {
+        "sex": "male",
+        "age": 30,
+        "weightKg": 80,
+        "heightCm": 180,
+        "activity": 1.2
+      },
+      "expected": {
+        "bmr": 1780,
+        "tdee": 2136
+      },
+      "tolerance": "\u00b10.01 kcal/day",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/2305711/"
+    },
+    {
+      "id": "bmr-female-adult",
+      "slug": "bmr-tdee-calculator",
+      "model": "Mifflin\u2013St Jeor adult equation",
+      "inputs": {
+        "sex": "female",
+        "age": 30,
+        "weightKg": 60,
+        "heightCm": 165,
+        "activity": 1.55
+      },
+      "expected": {
+        "bmr": 1320.25,
+        "tdee": 2046.3875
+      },
+      "tolerance": "\u00b10.01 kcal/day",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/2305711/"
+    },
+    {
+      "id": "break-even-basic",
+      "slug": "break-even-units-calculator",
+      "model": "Whole-unit contribution break-even",
+      "inputs": {
+        "fixedCosts": 10000,
+        "pricePerUnit": 50,
+        "variableCostPerUnit": 30,
+        "targetProfit": 0
+      },
+      "expected": {
+        "contributionMargin": 20,
+        "breakEvenUnits": 500,
+        "requiredRevenue": 25000
+      },
+      "tolerance": "Currency \u00b1$0.01; units exact",
+      "source_url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"
+    },
+    {
+      "id": "break-even-target-profit",
+      "slug": "break-even-units-calculator",
+      "model": "Whole units required for target profit",
+      "inputs": {
+        "fixedCosts": 10000,
+        "pricePerUnit": 50,
+        "variableCostPerUnit": 30,
+        "targetProfit": 5000
+      },
+      "expected": {
+        "contributionMargin": 20,
+        "breakEvenUnits": 750,
+        "requiredRevenue": 37500
+      },
+      "tolerance": "Currency \u00b1$0.01; units exact",
+      "source_url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"
+    },
+    {
+      "id": "runway-constant-burn",
+      "slug": "cash-flow-runway-calculator",
+      "model": "Constant monthly cash burn",
+      "inputs": {
+        "startingCash": 10000,
+        "monthlyRevenue": 2000,
+        "monthlyExpenses": 3000,
+        "revenueGrowthPct": 0,
+        "expenseGrowthPct": 0,
+        "maxMonths": 24
+      },
+      "expected": {
+        "depletionMonth": 10,
+        "endingCash": 0
+      },
+      "tolerance": "Month exact; currency \u00b1$0.01",
+      "source_url": "https://www.sba.gov/business-guide/manage-your-business/manage-your-finances"
+    },
+    {
+      "id": "runway-no-burn",
+      "slug": "cash-flow-runway-calculator",
+      "model": "Revenue equals expenses",
+      "inputs": {
+        "startingCash": 10000,
+        "monthlyRevenue": 3000,
+        "monthlyExpenses": 3000,
+        "revenueGrowthPct": 0,
+        "expenseGrowthPct": 0,
+        "maxMonths": 12
+      },
+      "expected": {
+        "depletionMonth": null,
+        "breakEvenMonth": 1,
+        "endingCash": 10000
+      },
+      "tolerance": "Exact",
+      "source_url": "https://www.sba.gov/business-guide/manage-your-business/manage-your-finances"
+    },
+    {
+      "id": "price-impact-volume-loss",
+      "slug": "price-increase-impact-calculator",
+      "model": "Contribution after price and volume change",
+      "inputs": {
+        "currentPrice": 50,
+        "newPrice": 60,
+        "currentUnits": 1000,
+        "volumeChangePct": -10,
+        "variableCost": 30
+      },
+      "expected": {
+        "currentContribution": 20000,
+        "newContribution": 27000,
+        "contributionDelta": 7000
+      },
+      "tolerance": "Currency \u00b1$0.01",
+      "source_url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis"
+    },
+    {
+      "id": "price-impact-no-change",
+      "slug": "price-increase-impact-calculator",
+      "model": "No price or volume change",
+      "inputs": {
+        "currentPrice": 50,
+        "newPrice": 50,
+        "currentUnits": 100,
+        "volumeChangePct": 0,
+        "variableCost": 20
+      },
+      "expected": {
+        "contributionDelta": 0,
+        "allowableDemandLossPct": 0
+      },
+      "tolerance": "Exact",
+      "source_url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis"
+    },
+    {
+      "id": "macro-adult-basic",
+      "slug": "macro-planning-calculator",
+      "model": "4-4-9 macro allocation arithmetic",
+      "inputs": {
+        "adultConfirmed": true,
+        "dailyCalories": 2400,
+        "weightKg": 80,
+        "proteinPerKg": 1.6,
+        "fatPercent": 30
+      },
+      "expected": {
+        "proteinGrams": 128,
+        "fatGrams": 80,
+        "carbGrams": 292
+      },
+      "tolerance": "\u00b10.01 gram",
+      "source_url": "https://fdc.nal.usda.gov/"
+    },
+    {
+      "id": "macro-adult-lower-calorie",
+      "slug": "macro-planning-calculator",
+      "model": "4-4-9 macro allocation arithmetic",
+      "inputs": {
+        "adultConfirmed": true,
+        "dailyCalories": 1800,
+        "weightKg": 70,
+        "proteinPerKg": 1,
+        "fatPercent": 30
+      },
+      "expected": {
+        "proteinGrams": 70,
+        "fatGrams": 60,
+        "carbGrams": 245
+      },
+      "tolerance": "\u00b10.01 gram",
+      "source_url": "https://fdc.nal.usda.gov/"
+    },
+    {
+      "id": "clv-gross-contribution",
+      "slug": "customer-lifetime-value-calculator",
+      "model": "Constant-churn gross-contribution LTV",
+      "inputs": {
+        "averageOrderValue": 50,
+        "purchasesPerYear": 4,
+        "grossMarginPct": 60,
+        "annualChurnPct": 20,
+        "targetLtvCacRatio": 3
+      },
+      "expected": {
+        "annualGrossContribution": 120,
+        "lifetimeValue": 600,
+        "maxPlanningCac": 200
+      },
+      "tolerance": "Currency \u00b1$0.01",
+      "source_url": "https://www.sba.gov/business-guide/manage-your-business/marketing-sales"
+    },
+    {
+      "id": "clv-half-churn",
+      "slug": "customer-lifetime-value-calculator",
+      "model": "Constant-churn gross-contribution LTV",
+      "inputs": {
+        "averageOrderValue": 100,
+        "purchasesPerYear": 1,
+        "grossMarginPct": 100,
+        "annualChurnPct": 50,
+        "targetLtvCacRatio": 2
+      },
+      "expected": {
+        "customerLifetimeYears": 2,
+        "lifetimeValue": 200,
+        "maxPlanningCac": 100
+      },
+      "tolerance": "\u00b10.01",
+      "source_url": "https://www.sba.gov/business-guide/manage-your-business/marketing-sales"
+    },
+    {
+      "id": "churn-no-acquisition",
+      "slug": "subscription-churn-impact-calculator",
+      "model": "Constant monthly churn model",
+      "inputs": {
+        "startingCustomers": 1000,
+        "monthlyChurnPct": 5,
+        "newCustomersPerMonth": 0,
+        "arpu": 20,
+        "months": 12
+      },
+      "expected": {
+        "endingCustomers": 540.3600876626365,
+        "totalChurned": 459.6399123373635
+      },
+      "tolerance": "\u00b10.01 customer",
+      "source_url": "https://www.sba.gov/business-guide/manage-your-business/marketing-sales"
+    },
+    {
+      "id": "churn-replacement-acquisition",
+      "slug": "subscription-churn-impact-calculator",
+      "model": "Constant monthly churn and replacement",
+      "inputs": {
+        "startingCustomers": 1000,
+        "monthlyChurnPct": 5,
+        "newCustomersPerMonth": 50,
+        "arpu": 20,
+        "months": 12
+      },
+      "expected": {
+        "endingCustomers": 1000,
+        "finalMonthlyRevenue": 20000,
+        "requiredNewCustomers": 50
+      },
+      "tolerance": "\u00b10.01",
+      "source_url": "https://www.sba.gov/business-guide/manage-your-business/marketing-sales"
+    },
+    {
+      "id": "reorder-point-basic",
+      "slug": "inventory-reorder-point-calculator",
+      "model": "Lead-time demand plus safety stock",
+      "inputs": {
+        "averageDailySales": 10,
+        "leadTimeDays": 7,
+        "safetyStockUnits": 20,
+        "currentStockUnits": 100
+      },
+      "expected": {
+        "leadTimeDemand": 70,
+        "reorderPoint": 90,
+        "orderNow": false
+      },
+      "tolerance": "\u00b10.01 unit",
+      "source_url": "https://www.sba.gov/business-guide/manage-your-business/manage-your-finances"
+    },
+    {
+      "id": "reorder-point-triggered",
+      "slug": "inventory-reorder-point-calculator",
+      "model": "Lead-time demand plus safety stock",
+      "inputs": {
+        "averageDailySales": 5,
+        "leadTimeDays": 14,
+        "safetyStockUnits": 30,
+        "currentStockUnits": 80
+      },
+      "expected": {
+        "leadTimeDemand": 70,
+        "reorderPoint": 100,
+        "orderNow": true
+      },
+      "tolerance": "\u00b10.01 unit",
+      "source_url": "https://www.sba.gov/business-guide/manage-your-business/manage-your-finances"
+    }
+  ]
+}

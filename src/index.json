@@ -1,0 +1,71 @@
+{
+  "401k-employer-match-calculator": {
+    "file": "./401k-employer-match-calculator.js"
+  },
+  "apr-effective-interest-calculator": {
+    "file": "./apr-effective-interest-calculator.js"
+  },
+  "bmi-calc": {
+    "file": "./bmi-calc.js"
+  },
+  "bmr-tdee-calculator": {
+    "file": "./bmr-tdee-calculator.js"
+  },
+  "break-even-units-calculator": {
+    "file": "./break-even-units-calculator.js"
+  },
+  "cash-flow-runway-calculator": {
+    "file": "./cash-flow-runway-calculator.js"
+  },
+  "commission-calculator": {
+    "file": "./commission-calculator.js"
+  },
+  "customer-lifetime-value-calculator": {
+    "file": "./customer-lifetime-value-calculator.js"
+  },
+  "date-calculator-workspace": {
+    "file": "./date-calculator-workspace.js"
+  },
+  "debt-payoff": {
+    "file": "./debt-payoff.js"
+  },
+  "debt-to-income-ratio-calculator": {
+    "file": "./debt-to-income-ratio-calculator.js"
+  },
+  "discount-percent-off-calculator": {
+    "file": "./discount-percent-off-calculator.js"
+  },
+  "down-payment-calculator": {
+    "file": "./down-payment-calculator.js"
+  },
+  "electricity-cost-calculator": {
+    "file": "./electricity-cost-calculator.js"
+  },
+  "fuel-trip-cost-calculator": {
+    "file": "./fuel-trip-cost-calculator.js"
+  },
+  "inflation-impact-calculator": {
+    "file": "./inflation-impact-calculator.js"
+  },
+  "inventory-reorder-point-calculator": {
+    "file": "./inventory-reorder-point-calculator.js"
+  },
+  "macro-planning-calculator": {
+    "file": "./macro-planning-calculator.js"
+  },
+  "percentage-calc": {
+    "file": "./percentage-calc.js"
+  },
+  "price-increase-impact-calculator": {
+    "file": "./price-increase-impact-calculator.js"
+  },
+  "rent-vs-buy-calculator": {
+    "file": "./rent-vs-buy-calculator.js"
+  },
+  "subscription-churn-impact-calculator": {
+    "file": "./subscription-churn-impact-calculator.js"
+  },
+  "tip-bill-split-calculator": {
+    "file": "./tip-bill-split-calculator.js"
+  }
+}
