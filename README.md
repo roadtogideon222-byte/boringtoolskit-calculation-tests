@@ -61,7 +61,7 @@ Each case in `reference-cases.json` is a black-box spec:
 
 ## CI status
 
-[![Tests](https://github.com/boringtoolskit/calculation-tests/actions/workflows/test.yml/badge.svg)](https://github.com/boringtoolskit/calculation-tests/actions)
+[![Tests](https://github.com/roadtogideon222-byte/boringtoolskit-calculation-tests/actions/workflows/test.yml/badge.svg)](https://github.com/roadtogideon222-byte/boringtoolskit-calculation-tests/actions)
 
 Every push to `main` runs the full suite in GitHub Actions.
 
